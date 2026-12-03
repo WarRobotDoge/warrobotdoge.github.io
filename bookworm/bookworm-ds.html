@@ -80,6 +80,73 @@
         margin: 0 auto;
       }
 
+      /* ===== Rotated DS player =====
+         The game is built to be played sideways, so the emulator lives in an iframe
+         that is rotated 90 degrees with CSS. The browser maps mouse/touch input back
+         through the rotation, so the emulator gets correct coordinates. */
+      .game-container.rotated {
+        display: block;
+        width: 100%;
+        max-width: 720px;
+        aspect-ratio: auto;
+        margin: 0 auto;
+      }
+
+      .rot-wrap {
+        position: relative;
+        width: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .rot-wrap:fullscreen {
+        width: 100vw;
+        height: 100vh;
+      }
+
+      /* Stage is the final (rotated) size: 720 x 480 */
+      .rot-stage {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 720px;
+        height: 480px;
+        transform-origin: top left;
+      }
+
+      /* Iframe is the emulator's own unrotated size: 480 x 720 */
+      .rot-stage iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 480px;
+        height: 720px;
+        border: 0;
+        transform-origin: top left;
+        transform: translateX(720px) rotate(90deg); /* 90deg clockwise. If the game is upside down, use: translateY(480px) rotate(-90deg) */
+      }
+
+      .rot-controls {
+        text-align: center;
+        margin: 10px 0 0;
+      }
+
+      .rot-controls button {
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        background: linear-gradient(to bottom, #f16d00 60%, #e24300 100%);
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .rot-controls button:hover {
+        background: #d91b21;
+      }
+
       footer {
         background: url('https://warrobotdoge.com/bookworm/images/site/BFooter.png') no-repeat center bottom;
         background-size: cover;   /* Ensures the background covers the entire footer without stretching */
@@ -558,7 +625,7 @@
         <div class="section">
           <h2>About</h2>
           <div class="text">
-            <p>BookWorm for the DS was released in (very) late 2009. It had a DSi release too, which contained more features. I currently own a sealed version of this game. Lex was given the sprite of Lex from <a href="https://warrobotdoge.com/bookworm/bookworm-adventures">BookWorm Adventures</a> instead of the <a href="https://warrobotdoge.com/bookworm/bookworm">BookWorm Deluxe</a> sprite. This game actually features local multiplayer, though I'm not sure if it works on this emulated version. PopCap was in the process of porting BookWorm Adventures to the DS, but it was later <a href="https://web.archive.org/web/20181204051952/https://gamefaqs.gamespot.com/ds/978330-bookworm-adventures" rel="noopener">cancelled</a>. You can play the DS version of BookWorm below. (Rotate by 90 degrees in settings)</p>
+            <p>BookWorm for the DS was released in (very) late 2009. It had a DSi release too, which contained more features. I currently own a sealed version of this game. Lex was given the sprite of Lex from <a href="https://warrobotdoge.com/bookworm/bookworm-adventures">BookWorm Adventures</a> instead of the <a href="https://warrobotdoge.com/bookworm/bookworm">BookWorm Deluxe</a> sprite. This game actually features local multiplayer, though I'm not sure if it works on this emulated version. PopCap was in the process of porting BookWorm Adventures to the DS, but it was later <a href="https://web.archive.org/web/20181204051952/https://gamefaqs.gamespot.com/ds/978330-bookworm-adventures" rel="noopener">cancelled</a>. You can play the DS version of BookWorm below. (The game is built to be played sideways, so the player below is already rotated for you.)</p>
             <p>I did some deep digging and found the advertisement for this game on an old GameStop server. PopCap removed the video from YouTube, but <a href="https://youtu.be/UzeqC-WHTbo" rel="noopener">I reuploaded it</a>!</p>
             <center><img src="https://warrobotdoge.com/bookworm/images/ads/BWDS_AD.png" width="191" height="88" alt="BookWorm DS advertisement recovered from an old GameStop server"></center>
           </div>
@@ -569,23 +636,15 @@
         <h2>BookWorm DS</h2>
       </div>
       <div class="content">
-        <div class="game-container">
-            <div style="width:640px;height:480px;max-width:100%;margin:auto">
-                <div id="game"></div>
-              </div>
-              <script>
-                EJS_player = "#game";
-                EJS_core = "nds";
-                EJS_gameName = "Bookworm";
-                EJS_color = "#1ae40c";
-                EJS_backgroundImage = "/bookworm/images/logo/BookWorm_Logo.png";
-                EJS_volume = 1;
-                EJS_startOnLoaded = true;
-                EJS_pathtodata = "/bookworm/";
-                EJS_gameUrl = "/bookworm/downloads/Bookworm_DS.nds";
-                EJS_biosUrl = "/bookworm/bios7.bin";
-              </script>
-              <script src='/bookworm/loader.js'></script>
+        <div class="game-container rotated">
+          <div id="rotWrap" class="rot-wrap">
+            <div id="rotStage" class="rot-stage">
+              <iframe id="dsFrame" title="BookWorm DS" allow="autoplay; fullscreen"></iframe>
+            </div>
+          </div>
+          <div class="rot-controls">
+            <button id="rotFs" type="button">Fullscreen</button>
+          </div>
         </div>
         <!-- <center>
             <p><b>Controls:</b><br>Start: Enter Key<br>Move Around: Arrow Keys<br>A: Z<br>B: X</p>
@@ -629,6 +688,58 @@
       }
       // Change images every 3 seconds
       setInterval(showNextImage, 3000);
+    </script>
+
+    <!-- ============ Rotated DS emulator ============ -->
+    <script>
+      // 1) Load EmulatorJS inside the iframe (same origin, so paths work as before).
+      (function () {
+        var base = location.origin + '/bookworm/';
+        var doc =
+          '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+          '<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style>' +
+          '</head><body><div id="game"></div>' +
+          '<script>' +
+          'EJS_player = "#game";' +
+          'EJS_core = "nds";' +
+          'EJS_gameName = "Bookworm";' +
+          'EJS_color = "#1ae40c";' +
+          'EJS_backgroundImage = "' + base + 'images/logo/BookWorm_Logo.png";' +
+          'EJS_volume = 1;' +
+          'EJS_startOnLoaded = true;' +
+          'EJS_pathtodata = "' + base + '";' +
+          'EJS_gameUrl = "' + base + 'downloads/Bookworm_DS.nds";' +
+          'EJS_biosUrl = "' + base + 'bios7.bin";' +
+          // hides the emulator's own fullscreen button (it would un-rotate the game);
+          // use the Fullscreen button under the player instead
+          'EJS_Buttons = { fullscreen: false };' +
+          '<\/script>' +
+          '<script src="' + base + 'loader.js"><\/script>' +
+          '</body></html>';
+        document.getElementById('dsFrame').srcdoc = doc;
+      })();
+
+      // 2) Scale the rotated player to fit the page / fullscreen.
+      (function () {
+        var wrap = document.getElementById('rotWrap');
+        var stage = document.getElementById('rotStage');
+        function fit() {
+          var fs = document.fullscreenElement === wrap;
+          var w = wrap.clientWidth;
+          var h = fs ? wrap.clientHeight : Infinity;
+          var s = Math.min(w / 720, h / 480);
+          stage.style.transform = 'scale(' + s + ')';
+          stage.style.left = fs ? ((w - 720 * s) / 2) + 'px' : '0';
+          stage.style.top  = fs ? ((h - 480 * s) / 2) + 'px' : '0';
+          wrap.style.height = fs ? '' : (480 * s) + 'px';
+        }
+        window.addEventListener('resize', fit);
+        document.addEventListener('fullscreenchange', fit);
+        fit();
+        document.getElementById('rotFs').addEventListener('click', function () {
+          if (wrap.requestFullscreen) wrap.requestFullscreen();
+        });
+      })();
     </script>
 
 <!-- ============ STRUCTURED DATA (invisible to visitors) ============ -->
@@ -677,7 +788,7 @@
   "gameTip": {
     "@type": "CreativeWork",
     "name": "Browser playback",
-    "text": "The DS screens are stacked vertically by default. Rotate the display by 90 degrees in the emulator settings menu for a more comfortable layout."
+    "text": "The game is built to be played sideways, so the DS screens are rotated 90 degrees automatically and the game appears upright."
   }
 }
 </script>
@@ -697,5 +808,6 @@
 <!-- =============================================================== -->
 
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"a23ca0678be14f55a3e514a3cb0b5199","r":1}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a23ca0678be14f55a3e514a3cb0b5199","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
