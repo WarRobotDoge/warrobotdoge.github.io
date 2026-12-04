@@ -699,6 +699,20 @@
           '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
           '<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style>' +
           '</head><body><div id="game"></div>' +
+          // Mouse fix: the browser does not rotate relative mouse movement (movementX/Y)
+          // along with the CSS rotation, so we rotate it here. Only affects this iframe.
+          '<script>' +
+          '(function(){' +
+          'function fix(e){' +
+          'var x=e.movementX,y=e.movementY;' +
+          'if(typeof x!=="number"||typeof y!=="number")return;' +
+          'var fe=window.frameElement,k=(fe&&parseFloat(fe.dataset.scale))||1;' +
+          'Object.defineProperty(e,"movementX",{value:-y/k,configurable:true});' +
+          'Object.defineProperty(e,"movementY",{value:x/k,configurable:true});' +
+          '}' +
+          '["mousemove","pointermove"].forEach(function(t){window.addEventListener(t,fix,true);});' +
+          '})();' +
+          '<\/script>' +
           '<script>' +
           'EJS_player = "#game";' +
           'EJS_core = "nds";' +
@@ -729,6 +743,7 @@
           var h = fs ? wrap.clientHeight : Infinity;
           var s = Math.min(w / 720, h / 480);
           stage.style.transform = 'scale(' + s + ')';
+          document.getElementById('dsFrame').dataset.scale = s;
           stage.style.left = fs ? ((w - 720 * s) / 2) + 'px' : '0';
           stage.style.top  = fs ? ((h - 480 * s) / 2) + 'px' : '0';
           wrap.style.height = fs ? '' : (480 * s) + 'px';
