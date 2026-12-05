@@ -676,14 +676,24 @@
           'EJS_biosUrl = "' + base + 'bios7.bin";' +
           // 0 = none, 1 = 90 degrees counter-clockwise, 2 = 180, 3 = 270 (if upside down, try 3)
           'EJS_videoRotation = 1;' +
-          // EmulatorJS saves settings per browser, and a saved rotation can override the line above.
-          // So also set the rotation directly once the game has started (overrides saved values).
+          // Saving: unique ID keeps this game's saves separate from the other EmulatorJS pages;
+          // in-game saves are flushed to the browser's storage every 10 seconds; save states
+          // are kept in the browser instead of being downloaded.
+          'EJS_gameID = 2;' +
+          'EJS_fixedSaveInterval = 10000;' +
+          'EJS_defaultOptions = {"save-state-location":"browser"};' +
+          // EmulatorJS saves settings per browser, and a saved value can override the defaults above.
+          // So the rotation and save location are also set directly once the game has started.
           'EJS_onGameStart = function(){' +
-          'function rot(){try{var e=window.EJS_emulator;if(!e)return;' +
-          'if(typeof e.changeSettingOption==="function")e.changeSettingOption("videoRotation","1");' +
-          'if(e.gameManager&&typeof e.gameManager.setVideoRotation==="function")e.gameManager.setVideoRotation(1);' +
-          '}catch(err){console.warn("BookWorm rotation:",err);}}' +
-          'rot();setTimeout(rot,1500);setTimeout(rot,4000);' +
+          'function t(f){try{f();}catch(err){console.warn("BookWorm setup:",err);}}' +
+          'function setup(){var e=window.EJS_emulator;if(!e)return;' +
+          't(function(){e.changeSettingOption("videoRotation","1");});' +
+          't(function(){e.gameManager.setVideoRotation(1);});' +
+          't(function(){e.changeSettingOption("save-state-location","browser");});}' +
+          'setup();setTimeout(setup,1500);setTimeout(setup,4000);' +
+          // flush in-game saves when the tab is hidden or closed
+          'document.addEventListener("visibilitychange",function(){' +
+          'if(document.visibilityState==="hidden"){t(function(){window.EJS_emulator.gameManager.saveSaveFiles();});}});' +
           '};' +
           '<\/script>' +
           '<script src="' + base + 'loader.js"><\/script>' +
