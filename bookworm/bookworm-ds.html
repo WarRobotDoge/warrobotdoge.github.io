@@ -80,71 +80,24 @@
         margin: 0 auto;
       }
 
-      /* ===== Rotated DS player =====
-         The game is built to be played sideways, so the emulator lives in an iframe
-         that is rotated 90 degrees with CSS. The browser maps mouse/touch input back
-         through the rotation, so the emulator gets correct coordinates. */
-      .game-container.rotated {
+      /* ===== DS player =====
+         The game is built to be played sideways, so the emulator rotates the video itself
+         (EJS_videoRotation, set inside the iframe below). Its menus stay upright, and a small
+         script in the iframe turns the mouse movement to match the rotated picture. */
+      .game-container.ds-player {
         display: block;
         width: 100%;
         max-width: 720px;
-        aspect-ratio: auto;
+        aspect-ratio: 3 / 2;
         margin: 0 auto;
-      }
-
-      .rot-wrap {
-        position: relative;
-        width: 100%;
         background: #000;
-        overflow: hidden;
       }
 
-      .rot-wrap:fullscreen {
-        width: 100vw;
-        height: 100vh;
-      }
-
-      /* Stage is the final (rotated) size: 720 x 480 */
-      .rot-stage {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 720px;
-        height: 480px;
-        transform-origin: top left;
-      }
-
-      /* Iframe is the emulator's own unrotated size: 480 x 720 */
-      .rot-stage iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 480px;
-        height: 720px;
+      .game-container.ds-player iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
         border: 0;
-        transform-origin: top left;
-        transform: translateY(480px) rotate(-90deg); /* 90deg counter-clockwise. If the game is upside down, use: translateX(720px) rotate(90deg) */
-      }
-
-      .rot-controls {
-        text-align: center;
-        margin: 10px 0 0;
-      }
-
-      .rot-controls button {
-        padding: 8px 18px;
-        font-size: 14px;
-        font-weight: bold;
-        color: white;
-        background: linear-gradient(to bottom, #f16d00 60%, #e24300 100%);
-        border: none;
-        border-radius: 15px;
-        cursor: pointer;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      }
-
-      .rot-controls button:hover {
-        background: #d91b21;
       }
 
       footer {
@@ -636,15 +589,8 @@
         <h2>BookWorm DS</h2>
       </div>
       <div class="content">
-        <div class="game-container rotated">
-          <div id="rotWrap" class="rot-wrap">
-            <div id="rotStage" class="rot-stage">
-              <iframe id="dsFrame" title="BookWorm DS" allow="autoplay; fullscreen"></iframe>
-            </div>
-          </div>
-          <div class="rot-controls">
-            <button id="rotFs" type="button">Fullscreen</button>
-          </div>
+        <div class="game-container ds-player">
+          <iframe id="dsFrame" title="BookWorm DS" allow="autoplay; fullscreen" allowfullscreen></iframe>
         </div>
         <!-- <center>
             <p><b>Controls:</b><br>Start: Enter Key<br>Move Around: Arrow Keys<br>A: Z<br>B: X</p>
@@ -695,25 +641,24 @@
       setInterval(showNextImage, 3000);
     </script>
 
-    <!-- ============ Rotated DS emulator ============ -->
+    <!-- ============ DS emulator ============ -->
     <script>
-      // 1) Load EmulatorJS inside the iframe (same origin, so paths work as before).
+      // Loads EmulatorJS inside the iframe (same origin, so paths work as before).
       (function () {
         var base = location.origin + '/bookworm/';
         var doc =
           '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
           '<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{width:100%;height:100%}</style>' +
           '</head><body><div id="game"></div>' +
-          // Mouse fix: the browser does not rotate relative mouse movement (movementX/Y)
-          // along with the CSS rotation, so we rotate it here. Only affects this iframe.
+          // Mouse fix: the emulator rotates only the video, so we turn the relative mouse
+          // movement (movementX/Y) 90 degrees to match. Only affects this iframe.
           '<script>' +
           '(function(){' +
           'function fix(e){' +
           'var x=e.movementX,y=e.movementY;' +
           'if(typeof x!=="number"||typeof y!=="number")return;' +
-          'var fe=window.frameElement,k=(fe&&parseFloat(fe.dataset.scale))||1;' +
-          'Object.defineProperty(e,"movementX",{value:-y/k,configurable:true});' +
-          'Object.defineProperty(e,"movementY",{value:x/k,configurable:true});' +
+          'Object.defineProperty(e,"movementX",{value:-y,configurable:true});' +
+          'Object.defineProperty(e,"movementY",{value:x,configurable:true});' +
           '}' +
           '["mousemove","pointermove"].forEach(function(t){window.addEventListener(t,fix,true);});' +
           '})();' +
@@ -729,36 +674,12 @@
           'EJS_pathtodata = "' + base + '";' +
           'EJS_gameUrl = "' + base + 'downloads/Bookworm_DS.nds";' +
           'EJS_biosUrl = "' + base + 'bios7.bin";' +
-          // hides the emulator's own fullscreen button (it would un-rotate the game);
-          // use the Fullscreen button under the player instead
-          'EJS_Buttons = { fullscreen: false };' +
+          // 0 = none, 1 = 90 degrees counter-clockwise, 2 = 180, 3 = 270 (if upside down, try 3)
+          'EJS_videoRotation = 1;' +
           '<\/script>' +
           '<script src="' + base + 'loader.js"><\/script>' +
           '</body></html>';
         document.getElementById('dsFrame').srcdoc = doc;
-      })();
-
-      // 2) Scale the rotated player to fit the page / fullscreen.
-      (function () {
-        var wrap = document.getElementById('rotWrap');
-        var stage = document.getElementById('rotStage');
-        function fit() {
-          var fs = document.fullscreenElement === wrap;
-          var w = wrap.clientWidth;
-          var h = fs ? wrap.clientHeight : Infinity;
-          var s = Math.min(w / 720, h / 480);
-          stage.style.transform = 'scale(' + s + ')';
-          document.getElementById('dsFrame').dataset.scale = s;
-          stage.style.left = fs ? ((w - 720 * s) / 2) + 'px' : '0';
-          stage.style.top  = fs ? ((h - 480 * s) / 2) + 'px' : '0';
-          wrap.style.height = fs ? '' : (480 * s) + 'px';
-        }
-        window.addEventListener('resize', fit);
-        document.addEventListener('fullscreenchange', fit);
-        fit();
-        document.getElementById('rotFs').addEventListener('click', function () {
-          if (wrap.requestFullscreen) wrap.requestFullscreen();
-        });
       })();
     </script>
 
