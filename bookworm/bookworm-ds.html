@@ -676,6 +676,15 @@
           'EJS_biosUrl = "' + base + 'bios7.bin";' +
           // 0 = none, 1 = 90 degrees counter-clockwise, 2 = 180, 3 = 270 (if upside down, try 3)
           'EJS_videoRotation = 1;' +
+          // EmulatorJS saves settings per browser, and a saved rotation can override the line above.
+          // So also set the rotation directly once the game has started (overrides saved values).
+          'EJS_onGameStart = function(){' +
+          'function rot(){try{var e=window.EJS_emulator;if(!e)return;' +
+          'if(typeof e.changeSettingOption==="function")e.changeSettingOption("videoRotation","1");' +
+          'if(e.gameManager&&typeof e.gameManager.setVideoRotation==="function")e.gameManager.setVideoRotation(1);' +
+          '}catch(err){console.warn("BookWorm rotation:",err);}}' +
+          'rot();setTimeout(rot,1500);setTimeout(rot,4000);' +
+          '};' +
           '<\/script>' +
           '<script src="' + base + 'loader.js"><\/script>' +
           '</body></html>';
