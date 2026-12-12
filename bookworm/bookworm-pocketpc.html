@@ -714,10 +714,18 @@
         rom:  BASE + 'downloads/repalm-paravirtualized-09282026.bin',
         game: BASE + 'downloads/BookWorm-HiRes.prc'
       };
+
+      // OPTIONAL instant-start snapshot. If this file exists on your server, the page loads it
+      // (a Palm that is already booted and sitting on the Book Worm title screen) instead of
+      // booting Palm OS, installing the game and launching it every visit. If the file is
+      // missing or fails to load, the page falls back to the normal boot below.
+      // To replace the file later, bump the ?v= number so returning visitors fetch the new one.
+      const SESSION_URL = BASE + 'downloads/bookworm-palm.session?v=1';
+
       const $ = s => document.querySelector(s);
       const say = m => { $('#pe-status').textContent = m; $('#pe-msg').textContent = m; console.log('[Book Worm]', m); };
 
-      // Cache the ROM and game in IndexedDB so repeat visits skip the download
+      // Cache the ROM, game and session in IndexedDB so repeat visits skip the download
       const idb = () => new Promise((res, rej) => {
         const r = indexedDB.open('bookworm-palm', 1);
         r.onupgradeneeded = () => r.result.createObjectStore('kv');
@@ -745,6 +753,20 @@
         const data = new Uint8Array(await r.arrayBuffer());
         await kv('set', 'file:' + url, { data });
         return data;
+      }
+      // Returns the saved session as a Uint8Array, or null if none has been uploaded
+      async function getSession() {
+        const key = 'file:' + SESSION_URL;
+        const cached = await kv('get', key);
+        if (cached && cached.data) { say('Using cached saved session…'); return cached.data; }
+        try {
+          const r = await fetch(SESSION_URL);
+          if (!r.ok) return null;
+          say('Downloading saved session…');
+          const data = new Uint8Array(await r.arrayBuffer());
+          await kv('set', key, { data });
+          return data;
+        } catch (e) { return null; }
       }
       const loadScript = src => new Promise((res, rej) => {
         if (window.cloudpilot) return res();
@@ -779,11 +801,34 @@
             uarmWorkerUrl:       BASE + 'emu/uarm-worker.js',
             pcmWorkletUrl:       BASE + 'emu/pcm-worklet.js'
           });
-          const [rom, game] = await Promise.all([getFile('rom'), getFile('game')]);
+          const sessionPromise = getSession();
           const emu = await emuPromise;
+          const session = await sessionPromise;
 
           // Some browsers block audio until the visitor interacts with the page; boot continues either way
           try { await emu.initializeAudio(); } catch (_) {}
+
+          // Fast path: load the pre-booted snapshot (skips Palm OS boot, install and launch)
+          if (session) {
+            try {
+              say('Loading saved Palm session…');
+              await emu.loadSession(session);
+              emu.setCanvas($('#pe-screen'));
+              emu.bindInput();
+              $('#pe-off').classList.add('hide');
+              await emu.resume();
+              say('Book Worm is running.');
+              $('#pe-screen').focus();
+              return;
+            } catch (e) {
+              console.warn('Saved session failed to load, falling back to a normal boot', e);
+              await kv('delete', 'file:' + SESSION_URL);
+              try { emu.releaseCanvas(); } catch (_) {}
+            }
+          }
+
+          // Normal path: boot Palm OS, install the game and launch it
+          const [rom, game] = await Promise.all([getFile('rom'), getFile('game')]);
 
           say('Starting Palm OS…');
           await emu.loadRom(rom, undefined, cloudpilot.DeviceId.repalmPV, undefined,
@@ -879,5 +924,6 @@
 <!-- =============================================================== -->
 
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a23ca0678be14f55a3e514a3cb0b5199","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a23ca0678be14f55a3e514a3cb0b5199","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
