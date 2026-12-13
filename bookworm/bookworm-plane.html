@@ -13,22 +13,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ============ SEO (all invisible to visitors) ============ -->
-    <title>BookWorm on Airplanes — The Undocumented In-Flight Version</title>
-    <meta name="description" content="BookWorm ran on airline in-flight entertainment systems around 2009. No official record of it exists. Three photographs are the only known evidence — here they are." />
+    <title>BookWorm on Airplanes — The In-Flight Entertainment Version</title>
+    <meta name="description" content="BookWorm was on airline in-flight entertainment systems from at least 2005. Six airlines, the hardware, how it was ported, and sources for it all." />
     <link rel="canonical" href="https://warrobotdoge.com/bookworm/bookworm-plane" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="BookWorm Games Archive" />
-    <meta property="og:title" content="BookWorm on Airplanes — The Undocumented In-Flight Version" />
-    <meta property="og:description" content="BookWorm ran on airline in-flight entertainment systems around 2009. No official record exists. Three photographs are the only known evidence." />
+    <meta property="og:title" content="BookWorm on Airplanes — The In-Flight Entertainment Version" />
+    <meta property="og:description" content="BookWorm was on airline in-flight entertainment systems from at least 2005. Six airlines, the hardware, how it was ported, and sources for it all." />
     <meta property="og:url" content="https://warrobotdoge.com/bookworm/bookworm-plane" />
     <meta property="og:image" content="https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_2.jpg" />
     <meta property="og:image:alt" content="BookWorm running on an aircraft seatback in-flight entertainment screen" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BookWorm on Airplanes — The Undocumented In-Flight Version" />
-    <meta name="twitter:description" content="BookWorm ran on airline in-flight entertainment systems around 2009. No official record exists. Three photographs are the only known evidence." />
+    <meta name="twitter:title" content="BookWorm on Airplanes — The In-Flight Entertainment Version" />
+    <meta name="twitter:description" content="BookWorm was on airline in-flight entertainment systems from at least 2005. Six airlines, the hardware, how it was ported, and sources for it all." />
     <meta name="twitter:image" content="https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_2.jpg" />
 
     <link rel="icon" href="https://warrobotdoge.com/bookworm/images/icon/bw-40-b1.gif" type="image/gif">
@@ -428,6 +428,41 @@
 
 }
 
+      /* ============ Long-form text, citations and sources ============ */
+      .text.long {
+        margin-right: 35px;   /* full-width article text needs a right margin too */
+        line-height: 1.35;    /* easier to read than 1.1 for long paragraphs */
+      }
+
+      sup.cite {
+        font-size: 0.72em;
+        line-height: 0;
+        white-space: nowrap;
+      }
+
+      sup.cite a {
+        color: #ea5e00;
+        text-decoration: none;
+      }
+
+      sup.cite a:hover {
+        text-decoration: underline;
+      }
+
+      .sources {
+        font-size: 0.88em;
+        word-break: break-word;
+        padding-left: 36px;
+      }
+
+      .sources li {
+        margin-bottom: 4px;
+      }
+
+      .sources li:target {
+        background: #fff3e0;
+      }
+
     </style>
    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   </head>
@@ -503,16 +538,119 @@
             <img src="https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_1.jpg" alt="BookWorm running on an aircraft seatback entertainment screen" class="active" > 
             <img src="https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_2.jpg" alt="BookWorm in-flight version showing the letter grid with point values" >
             <img src="https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_3.jpg" alt="BookWorm in-flight version with the Scramble button below Lex" >
+            <img src="https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_4.jpg" alt="BookWorm in-flight version" >
           </div>
         </div>
         <div class="section">
           <h2>About</h2>
           <div class="text">
-            <p>BookWorm was actually a game on a few planes' <a href="https://www.flickr.com/photos/anikarenina/5983868719/in/photostream/" rel="noopener">in-flight entertainment systems</a>! There's no official info (at least that I can find) about BookWorm being in any planes, but all the proof we have is 3 pictures. One <a href="https://www.flickr.com/photos/30137542@N08/3838069136/" rel="noopener">Flickr</a> post gives us a date from late 2009. Based on these few screenshots, I can tell that every letter was assigned its own number, which can be seen better up close. There was also a "Scramble" button under Lex, probably due to the game being touch screen.</p>
+            <p>BookWorm was actually a game on a bunch of planes' <a href="https://www.flickr.com/photos/anikarenina/5983868719/in/photostream/" rel="noopener">in-flight entertainment systems</a>! For a long time all I had was 3 pictures, but after some digging (and an email from someone who helped port it) there's a lot more to say, so everything I've found is below. The short version: it ran on at least six airlines, the earliest dated listing I can find is from March 16, 2005 <sup class="cite">[<a href="#src-34">34</a>]</sup>, and it was last seen around March 2019 <sup class="cite">[<a href="#src-23">23</a>]</sup>. Looking at the screenshots, every letter was assigned its own number, which can be seen better up close. There was also a "Scramble" button under Lex, probably due to the game being touch screen.</p>
           </div>
         </div>
       </div>
 
+      <div class="filler"></div>
+
+      <h2>How It Was Made</h2>
+      <div class="text long">
+        <p>BookWorm didn't just get copied onto a plane. PopCap licensed the Windows source code to an in-flight entertainment (IFE) company called eFlyte, and their engineers ported it to Panasonic's embedded Linux systems <sup class="cite">[<a href="#src-28">28</a>, <a href="#src-29">29</a>, <a href="#src-2">2</a>]</sup>. The original web and PC BookWorm came out in 2003 according to PopCap and EA <sup class="cite">[<a href="#src-51">51</a>, <a href="#src-52">52</a>]</sup>, although a December 2006 industry bulletin says 2002, and I haven't found anything that explains the difference <sup class="cite">[<a href="#src-9">9</a>]</sup>. eFlyte had licenses from PopCap, MumboJumbo and other casual game companies and got the source code for their Windows games <sup class="cite">[<a href="#src-28">28</a>]</sup>. One of their engineers keeps a public list of 25 commercial games he ported to embedded Linux IFE systems (he says it's only a partial list), and BookWorm (PopCap) is on it <sup class="cite">[<a href="#src-1">1</a>]</sup>. His résumé puts him at Panasonic Avionics from April 2002 to August 2003, then at eFlyte/DTI Software from August 2003 to May 2008, where more than 30 Win32 casual games were ported <sup class="cite">[<a href="#src-2">2</a>]</sup>. The video description for a 2005 trade show demo reel says roughly 40–50 games between 2003 and 2008, and that DTI bought eFlyte and its intellectual property in 2008 <sup class="cite">[<a href="#src-54">54</a>]</sup>.</p>
+
+        <p>So the BookWorm port happened sometime in 2003–2008, but nothing I've found gives an exact start or finish date. The earliest proof is Song Airlines' announcement on March 16, 2005, so a version existed by then <sup class="cite">[<a href="#src-34">34</a>]</sup>. I can't tell if Song's version was eFlyte's build. A blog post from October 2005, written while the work was going on, talks about a pipeline of PopCap, MumboJumbo and GameHouse games being ported but doesn't say which ones were done. It also says eFlyte had relationships with nearly three dozen airlines and licensed its installed software for monthly payments <sup class="cite">[<a href="#src-29">29</a>]</sup>.</p>
+
+        <p>Most of the Linux version of PopCap's SexyApp Framework (which let the ported games reuse their shared code) was written by one porting engineer, who also ported dozens of games <sup class="cite">[<a href="#src-28">28</a>]</sup>. Another eFlyte software engineer worked there from 2003 to 2006 on embedded IFE software, though his CV doesn't mention BookWorm <sup class="cite">[<a href="#src-48">48</a>]</sup>. After DTI took over, an artist in DTI's Montreal art department worked on BookWorm's usability, localization, porting and visual integration between January 2009 and June 2010 <sup class="cite">[<a href="#src-3">3</a>]</sup>. The original PC and web game had its own lead developer, so making the original game and porting it to planes were two separate jobs <sup class="cite">[<a href="#src-4">4</a>]</sup>. DTI said in September 2006 that it worked with 62 airline partners and had more than 90 games and applications <sup class="cite">[<a href="#src-35">35</a>]</sup>. A 2013 filing says more than 100 airline customers and over 180 titles <sup class="cite">[<a href="#src-19">19</a>]</sup>, and its parent company reported more than 150 airline customers by the end of 2014 <sup class="cite">[<a href="#src-38">38</a>]</sup>. Those numbers are for the whole company though, not a list of BookWorm customers.</p>
+      </div>
+
+      <h2>How It Ran</h2>
+      <div class="text long">
+        <p>BookWorm ran on two generations of Panasonic hardware. The older System 3000 was an i486-class x86 machine running Linux, and earlier PopCap games, apparently including BookWorm, ran on it. The newer eFX was a 32-bit x86 system about as fast as a 233 MHz Pentium. Both had a touchscreen and a handset controller <sup class="cite">[<a href="#src-28">28</a>]</sup>. Panasonic dates System 3000 to 1998 and says it entered service with Singapore Airlines in 2001 <sup class="cite">[<a href="#src-31">31</a>]</sup>. The eFX came in 2003 as the company's first all-digital IFE system <sup class="cite">[<a href="#src-30">30</a>]</sup>, and Song was its launch customer <sup class="cite">[<a href="#src-7">7</a>]</sup>. The airline listings show BookWorm on other hardware too: Philippine Airlines' 747-400 used Thales's i5000 system <sup class="cite">[<a href="#src-10">10</a>]</sup>, its 777-300ER used Panasonic's eX2 (introduced in 2006) <sup class="cite">[<a href="#src-11">11</a>, <a href="#src-30">30</a>]</sup>, and Malaysia Airlines' 2004/05 annual report documents a System 3000i upgrade on its 747s and 777s, which are the aircraft families its later guides list BookWorm on <sup class="cite">[<a href="#src-12">12</a>, <a href="#src-13">13</a>]</sup>. All of these systems are related but they aren't the same thing, so seeing BookWorm listed on one doesn't prove the same build ran on another <sup class="cite">[<a href="#src-28">28</a>, <a href="#src-30">30</a>, <a href="#src-31">31</a>]</sup>.</p>
+
+        <p>The details in this paragraph are from a developer's memory more than twenty years later, so take the specifics with a grain of salt. The system ran a Linux 2.4 kernel on a stripped-down Red Hat 7.x base. The game drew straight to the Linux framebuffer (/dev/fb0) at 640×480 with 16-bit color, and on the later 16:9 screens they added bars on the left and right so the 4:3 picture wasn't stretched. Audio went through OSS (/dev/dsp) using SDL, SDL_Mixer and Allegro, and later PopCap ports also used FMOD. Panasonic supplied an IPC pipe that carried touchscreen and handset events, which eFlyte turned into SDL events. That same pipe sent a "PA Pause" event, so the game paused for a captain or crew announcement and picked back up afterward. The Linux SexyApp Framework often replaced the Windows one pretty closely, and they sometimes reworked graphics to get rid of bottlenecks like overdraw and alpha blending <sup class="cite">[<a href="#src-28">28</a>]</sup>.</p>
+
+        <p>Each game was downloaded to your seat when you launched it from the IFE menu. An onboard server in a forward bulkhead closet held the movies and game bundles, and the bundle stayed on the seat until you started a movie or picked another game. The older aircraft networks are remembered as 16 Mbps token ring and the later ones as Ethernet, written down as "100MBps", but that unit is unclear, and a 1 Gbit/s backbone was reported on later Panasonic systems <sup class="cite">[<a href="#src-28">28</a>, <a href="#src-33">33</a>]</sup>. Builds were often airline-specific because each airline's branding was added to the loading splash screens, and the Panasonic-specific parts would keep the binaries from running on a modern system, so sadly no copies are available <sup class="cite">[<a href="#src-28">28</a>]</sup>. DTI and EA executives said in 2012 that each IFE game was basically unique to the in-seat system it was installed on <sup class="cite">[<a href="#src-59">59</a>]</sup>, which matches the photos: the 2009 and 2011 gameplay and the 2019 title screen all show different interfaces <sup class="cite">[<a href="#src-21">21</a>, <a href="#src-22">22</a>, <a href="#src-23">23</a>]</sup>. A lot of eFlyte's games were localized into Chinese, Japanese, Korean, French, Spanish and German, but BookWorm isn't thought to have gotten any, though that's a recollection and not a build record <sup class="cite">[<a href="#src-28">28</a>]</sup>. A DTI résumé does list localization among its owner's BookWorm work in 2009–10 though <sup class="cite">[<a href="#src-3">3</a>]</sup>, so whether any in-flight build was localized is still open.</p>
+      </div>
+
+      <h2>Where It Flew</h2>
+      <div class="text long">
+        <p>At least six airlines have BookWorm-specific evidence. The dates below are when it was listed or spotted, not necessarily when it was first installed. Song Airlines' 36 Boeing 757s used the Matsushita (later Panasonic) eFX system, and installation started in October 2003 <sup class="cite">[<a href="#src-6">6</a>, <a href="#src-7">7</a>, <a href="#src-45">45</a>]</sup>. On March 16, 2005 Song announced 11 onboard games including BookWorm, which is the earliest dated airline listing I could find <sup class="cite">[<a href="#src-34">34</a>]</sup>, and Engadget repeated the list on February 20, 2006 <sup class="cite">[<a href="#src-8">8</a>]</sup>. Delta's official release from September 13, 2006 then named "Book Worm" in a 10-game suite on Panasonic eFX, which launched on 48 former Song 757s for domestic transcontinental flights, with plans to expand to more than 100 aircraft through 2008. The release doesn't say every one of those planes had the same games <sup class="cite">[<a href="#src-56">56</a>]</sup>. A passenger said in April 2008 that Delta's seatback touchscreens had BookWorm and other PopCap games for about $5, without naming a flight or aircraft <sup class="cite">[<a href="#src-57">57</a>]</sup>. Delta's 777s are reported to have used eX2, but I haven't found a game list for them <sup class="cite">[<a href="#src-43">43</a>]</sup>.</p>
+
+        <p>Philippine Airlines is the clearest proof that BookWorm ran on more than one supplier and aircraft family. On November 24, 2008 the Philippine Star named BookWorm among the digital games on its refurbished Boeing 747-400, which used the Thales i5000 system. That was part of a four-aircraft refurbishment program where the first plane went back into service in late October 2008 and the whole thing was due to wrap up in the second half of 2009 <sup class="cite">[<a href="#src-10">10</a>]</sup>. Then on January 19, 2010 Business Traveller listed BookWorm on its Boeing 777-300ER, which used Panasonic eX2 <sup class="cite">[<a href="#src-11">11</a>]</sup>. Neither source says every PAL plane had it, though. Malaysia Airlines has the best paper trail. An archived Select guide from around June 2014 (it says ©2013, but it has June 2014 editorial cues) says its games are available on B747 and B777 aircraft, and it lists BookWorm without the asterisk that marks portable-player-only games <sup class="cite">[<a href="#src-13">13</a>]</sup>. The September 2014 and March 2015 guides say games are only available on the B777, and BookWorm is still listed without the asterisk <sup class="cite">[<a href="#src-14">14</a>, <a href="#src-15">15</a>]</sup>. The March 2015 guide also mentions a separate 70-game collection for A380 passengers, but nothing puts BookWorm in it <sup class="cite">[<a href="#src-15">15</a>]</sup>. All that shows is a change in the published list, not the date any plane was actually modified.</p>
+
+        <p>Singapore Airlines and Emirates have later and less specific evidence. A September 30, 2008 Singapore Airlines release about its new KrisWorld system says the big games selection includes "Bookworm Deluxe!" and Mojo Muncho, without naming an aircraft <sup class="cite">[<a href="#src-16">16</a>]</sup>. The airline is also a recorded eFlyte licensee <sup class="cite">[<a href="#src-2">2</a>]</sup> and one of its three biggest airline customers <sup class="cite">[<a href="#src-28">28</a>]</sup>, and Panasonic eX2 was on its A380, A330, A340-500 and 777-300ER fleets by 2009 <sup class="cite">[<a href="#src-37">37</a>]</sup>, but nothing ties BookWorm to a particular plane. Since System 3000 entered Singapore service in 2001 <sup class="cite">[<a href="#src-31">31</a>]</sup>, BookWorm might have been aboard before 2005, after the game's 2002/2003 debut, but that's just plausible, not proven. Emirates' June 2017 ice guide has a "100 GREAT GAMES" page with BookWorm as one tile in a collage of game screens <sup class="cite">[<a href="#src-17">17</a>]</sup>. That's the weakest of the six, since it's a picture and not a searchable line of text, and it doesn't name an aircraft. Emirates is also named as one of eFlyte's three biggest airline customers <sup class="cite">[<a href="#src-28">28</a>]</sup>, and it chose eX2 for 45 A380s <sup class="cite">[<a href="#src-33">33</a>, <a href="#src-44">44</a>]</sup>, but nothing ties BookWorm to those planes either.</p>
+
+        <p>The screenshots at the top of this page are where I started. Two <a href="https://www.flickr.com/photos/30137542@N08/3838069136/" rel="noopener">Flickr</a> posts also show the game on a seatback, one from August 2009 ("BookWorm on AVOD") <sup class="cite">[<a href="#src-21">21</a>]</sup> and one from July 2011 ("Your Rank: Librarian") <sup class="cite">[<a href="#src-22">22</a>]</sup>, and neither names an airline or aircraft. The latest sighting I know of is from around March 2019, when a passenger blog post dated March 25, 2019 said the seatback system on the previous week's flight to Narita had BookWorm. The photo shows a BookWorm "Trivia &amp; Word" title screen with a Play Game button and a status bar that reads LAX → NRT, but it doesn't name the airline or aircraft, so I'm not counting it as a seventh airline <sup class="cite">[<a href="#src-23">23</a>]</sup>. The last named-airline evidence is the Emirates guide from June 2017 <sup class="cite">[<a href="#src-17">17</a>]</sup>, and the last text listing is Malaysia Airlines in March 2015 <sup class="cite">[<a href="#src-15">15</a>]</sup>. A December 2006 industry bulletin also says BookWorm was on some unnamed airlines' IFE systems <sup class="cite">[<a href="#src-9">9</a>]</sup>.</p>
+      </div>
+
+      <h2>Leads and Open Questions</h2>
+      <div class="text long">
+        <p>A bunch of other airlines had IFE or games business with the companies involved, but I haven't found a BookWorm-specific listing or photo for any of them, so they don't count (yet). Virgin Atlantic is my top lead. It's named, along with Emirates and Singapore Airlines, as one of eFlyte's three biggest customers, each carrying dozens of PopCap and MumboJumbo games <sup class="cite">[<a href="#src-28">28</a>]</sup>, and it contracted for Panasonic eX2 on 10 new A330s in 2010, with games but no titles named <sup class="cite">[<a href="#src-39">39</a>]</sup>. Qatar Airways and Etihad Airways were listed among DTI's top customers for original apps and games in 2013 <sup class="cite">[<a href="#src-18">18</a>]</sup>. South African Airways had a DTI contract for "Games for onboard SAA aircraft" from April 2015 to March 2018, worth USD 41,300, with no titles listed, and it also used System 3000i on six A340-300s <sup class="cite">[<a href="#src-36">36</a>, <a href="#src-31">31</a>]</sup>. First Choice Airways installed Panasonic eFX on its Boeing 767-300s (the FAA application is dated July 12, 2004) and was promised games from summer 2005 <sup class="cite">[<a href="#src-40">40</a>, <a href="#src-41">41</a>, <a href="#src-42">42</a>]</sup>. Continental, Cathay Pacific and Qantas used eX2 or eFX hardware, like eFX on 39 of Continental's 41 757-200s with a 20-game selection, but no titles are named <sup class="cite">[<a href="#src-43">43</a>, <a href="#src-58">58</a>]</sup>. KLM, Iberia, Northwest and EVA Airways are only known as System 3000 or 3000i customers <sup class="cite">[<a href="#src-31">31</a>, <a href="#src-32">32</a>]</sup>. Two things that are not BookWorm evidence: the older "Sky Play" PC-game catalog (six airlines and 141 aircraft in March 2002, 74 aircraft by the end of 2003) was a separate product <sup class="cite">[<a href="#src-49">49</a>, <a href="#src-50">50</a>]</sup>, and DTI's 2013 word games The Hanged Man, The Tricky Scramble and The Fortune Trivia are separate titles, not BookWorm versions <sup class="cite">[<a href="#src-60">60</a>, <a href="#src-61">61</a>, <a href="#src-62">62</a>]</sup>.</p>
+
+        <p>Here's what I still don't know: the exact date BookWorm first went into service on a plane, whether Song's 2005 build was made by eFlyte <sup class="cite">[<a href="#src-29">29</a>, <a href="#src-34">34</a>]</sup>, whether every airline used the same build (the evidence points to different versions for each platform and airline <sup class="cite">[<a href="#src-28">28</a>, <a href="#src-59">59</a>]</sup>), which airline and hardware are in the 2009, 2011 and 2019 photos <sup class="cite">[<a href="#src-21">21</a>, <a href="#src-22">22</a>, <a href="#src-23">23</a>]</sup>, whether BookWorm ever flew on Virgin Atlantic, and whether it was ever localized <sup class="cite">[<a href="#src-28">28</a>, <a href="#src-3">3</a>]</sup>. I also haven't been able to check two eFlyte demo reel videos for BookWorm footage yet <sup class="cite">[<a href="#src-53">53</a>, <a href="#src-54">54</a>]</sup>, and no binaries are available <sup class="cite">[<a href="#src-28">28</a>]</sup>. If you know anything about this (or have photos, videos, old splash screens, anything!), please let me know on the <a href="https://discord.gg/fR4cSkK">Bookworm Discord</a>.</p>
+      </div>
+
+      <h2>Sources</h2>
+      <div class="text long">
+        <p>Dates are as published, and I checked the links in November 2026. The numbers skip around because they match my research notes.</p>
+        <ol class="sources">
+          <li id="src-1" value="1"><a href="https://icculus.org/~hendersa/projects/" rel="noopener">“Hardware and Software Projects”, embedded IFE project list, personal site of a former eFlyte/DTI engineer</a>, Icculus.org, undated</li>
+          <li id="src-2" value="2"><a href="https://www.icculus.org/~hendersa/contact/resume.pdf" rel="noopener">Résumé (PDF) of the same former eFlyte/DTI engineer</a>, Icculus.org</li>
+          <li id="src-3" value="3"><a href="https://www.shade.ca/steve/stevehutchison_en.pdf" rel="noopener">Résumé (PDF) of a former DTI artist</a>, Shade.ca</li>
+          <li id="src-4" value="4"><a href="https://newhard.squarespace.com/portfolio/bookworm" rel="noopener">Portfolio page for the original web/PC Bookworm lead developer</a>, newhard.squarespace.com</li>
+          <li id="src-6" value="6"><a href="https://www.engadget.com/2004-09-09-song-airlines-linux-based-distributed-media-system.html" rel="noopener">“Song Airlines’ Linux-based distributed media system”</a>, Engadget, 9 Sep 2004</li>
+          <li id="src-7" value="7"><a href="https://www.aviationtoday.com/2004/05/01/still-a-niche-for-narrowband/" rel="noopener">“Still a niche for narrowband”</a>, Aviation Today, 1 May 2004</li>
+          <li id="src-8" value="8"><a href="https://www.engadget.com/2006-02-20-dontflysong-songs-game-boast-falls-flat.html" rel="noopener">“DontFlySong: Song’s game boast falls flat”</a>, Engadget, 20 Feb 2006</li>
+          <li id="src-9" value="9"><a href="https://www.cynopsis.com/monday-december-4th-2006-2/" rel="noopener">“Monday, December 4th, 2006”</a>, Cynopsis, 4 Dec 2006</li>
+          <li id="src-10" value="10"><a href="https://www.philstar.com/business/business-as-usual/2008/11/24/417665/pal-jumbo-jets-new-look-unveiled" rel="noopener">“PAL ‘jumbo’ jet’s new look unveiled”</a>, The Philippine Star, 24 Nov 2008</li>
+          <li id="src-11" value="11"><a href="https://www.businesstraveller.com/tried-tested/philippine-airlines-b777-300er-fiesta-class/" rel="noopener">“Philippine Airlines B777-300ER Fiesta Class”</a>, Business Traveller, 19 Jan 2010</li>
+          <li id="src-12" value="12"><a href="https://cdn1.i3investor.com/my/files/st88k/3786_MAS/annual/2005-03-31/3786_MAS_AnnualReport_2005-03-31_MAS-EGMNotice-10YearStatisticalReview-ChairmanStat%20%281.2MB%29_-1855331727.pdf" rel="noopener">Malaysia Airlines Annual Report 2004/05 (PDF)</a>, Malaysian Airline System Berhad, year ended 31 Mar 2005</li>
+          <li id="src-13" value="13"><a href="https://paperzz.com/doc/5316804/movies-%E2%80%A2-tv-%E2%80%A2-music-%E2%80%A2-games" rel="noopener">Malaysia Airlines Select entertainment guide, earlier B747/B777 games listing</a>, Spafax / Malaysia Airlines, archived copy; ©2013, internal cues suggest June 2014</li>
+          <li id="src-14" value="14"><a href="https://paperzz.com/doc/5559840/entertainment---malaysia-airlines" rel="noopener">Malaysia Airlines entertainment guide, September 2014</a>, Spafax / Malaysia Airlines, archived copy</li>
+          <li id="src-15" value="15"><a href="https://happylibus.com/doc/595530/entertainment---malaysia-airlines" rel="noopener">Malaysia Airlines entertainment guide, March 2015</a>, Spafax / Malaysia Airlines, archived copy</li>
+          <li id="src-16" value="16"><a href="https://www.chinaaviationdaily.com/news/9/9054.html" rel="noopener">“Singapore Airlines Introduces Cartoon Network Lunch Boxes for Junior Travellers”</a>, ChinaAviationDaily (syndicated airline release), 30 Sep 2008</li>
+          <li id="src-17" value="17"><a href="https://cdn.ek.aero/downloads/ife/pdfs/2017/ex2-June-2017.pdf" rel="noopener">Emirates ice in-flight entertainment guide, June 2017 (PDF)</a>, Emirates</li>
+          <li id="src-18" value="18"><a href="https://www.sec.gov/Archives/edgar/data/1512077/000114420413051309/v355338_ex99-1.htm" rel="noopener">AIA / DTI Investor Presentation</a>, U.S. SEC filing, Sep 2013</li>
+          <li id="src-19" value="19"><a href="https://www.sec.gov/Archives/edgar/data/1512077/000114420413001192/v331408_prer14a.htm" rel="noopener">Global Eagle / AIA preliminary proxy statement</a>, U.S. SEC filing, 2013</li>
+          <li id="src-21" value="21"><a href="https://www.flickr.com/photos/30137542@N08/3838069136/" rel="noopener">“Bookworm on AVOD”</a>, Flickr, 2009 photo record</li>
+          <li id="src-22" value="22"><a href="https://www.flickr.com/photos/anikarenina/5983868719/in/photostream/" rel="noopener">“Your Rank: Librarian”</a>, Flickr, 2011 photo record</li>
+          <li id="src-23" value="23"><a href="https://www.carynlarrinaga.com/seizures/" rel="noopener">“Seizures: The Enemy Returns”, passenger blog post</a>, 25 Mar 2019</li>
+          <li id="src-28" value="28">Private correspondence with a former eFlyte/DTI engineer, November 2026; paraphrased here, not publicly hosted</li>
+          <li id="src-29" value="29"><a href="https://icculus.org/news/news.php?id=2504" rel="noopener">“Fly those friendly skies”, .plan update by the same former engineer</a>, Icculus.org, 1 Oct 2005 (posted 3 Oct 2005)</li>
+          <li id="src-30" value="30"><a href="https://www.panasonic.aero/our-story" rel="noopener">“The story behind Panasonic Avionics”</a>, Panasonic Avionics, corporate history</li>
+          <li id="src-31" value="31"><a href="https://apex.aero/articles/40-success-stories-panasonic-gave-passengers-choice-system-3000/" rel="noopener">“40 Success Stories: When Panasonic Gave Passengers More Choice With System 3000”</a>, APEX, 13 Aug 2019</li>
+          <li id="src-32" value="32"><a href="https://www.aviationtoday.com/2002/10/01/product-focus-ife-systems/" rel="noopener">“Product Focus: IFE Systems”</a>, Aviation Today, 1 Oct 2002</li>
+          <li id="src-33" value="33"><a href="https://www.aviationtoday.com/2006/03/01/a380-jumbo-step-for-in-flight-entertainment/" rel="noopener">“A380: Jumbo Step for In-Flight Entertainment”</a>, Aviation Today, 1 Mar 2006</li>
+          <li id="src-34" value="34"><a href="https://www.breakingtravelnews.com/news/article/btn2005031614010177/" rel="noopener">Song Airlines in-flight game announcement</a>, Breaking Travel News, 16 Mar 2005</li>
+          <li id="src-35" value="35"><a href="https://s204.q4cdn.com/701424631/files/doc_news/2006/09/1/314282.pdf" rel="noopener">“EA and DTI Partner to Bring The Sims 2 and Pogo.com Games to In-Flight Entertainment Worldwide” (PDF)</a>, DTI / Electronic Arts, 21 Sep 2006</li>
+          <li id="src-36" value="36"><a href="https://archive.treasury.gov.za/publications/other/minansw/2017/PQ%202477%20-%20What%20are%20the%20names%20of%20each%20supplier.pdf" rel="noopener">South African National Treasury reply PQ 2477, supplier contract register (PDF)</a>, 17 Oct 2017</li>
+          <li id="src-37" value="37"><a href="https://www.siaec.com.sg/content/dam/siaec/web-assets/pdfs/press_release/08Sep2009.pdf" rel="noopener">“SIA Engineering Company secures 10-year contract from Panasonic Avionics Corporation” (PDF)</a>, SIA Engineering, 8 Sep 2009</li>
+          <li id="src-38" value="38"><a href="https://www.sec.gov/Archives/edgar/data/1512077/000151207715000003/a10kdocument4q14.htm" rel="noopener">Global Eagle Entertainment, 2014 Form 10-K</a>, U.S. SEC filing, filed 2015</li>
+          <li id="src-39" value="39"><a href="https://www.travelweekly.com/Travel-News/Airline-News/Virgin-Atlantic-entertainment-system-to-have-phone-service" rel="noopener">“Virgin Atlantic entertainment system to have phone service”</a>, Travel Weekly, 16 Jun 2010</li>
+          <li id="src-40" value="40"><a href="https://www.airresearch.com/features/stcsearch.php/holders/65417" rel="noopener">FAA STC records for Panasonic eFX (ST03157AT / ST03430AT)</a>, EJM Aerospace Services, airresearch.com</li>
+          <li id="src-41" value="41"><a href="https://boeing.mediaroom.com/2004-03-30-First-Choice-Airways-Is-First-European-Customer-for-Boeing-767-Enhanced-Interior" rel="noopener">“First Choice Airways Is First European Customer for Boeing 767 Enhanced Interior”</a>, Boeing, 30 Mar 2004</li>
+          <li id="src-42" value="42"><a href="https://travelmole.com/news/first-choice-pitches-in-with-better-long-haul-legroom" rel="noopener">“First Choice pitches in with better long haul legroom”</a>, TravelMole, 20 Apr 2004</li>
+          <li id="src-43" value="43"><a href="https://www.linux.com/news/linux-based-airline-seat-back-entertainment-system-winner/" rel="noopener">“Linux-based airline seat-back entertainment system is a winner”</a>, Linux.com, 5 Oct 2007</li>
+          <li id="src-44" value="44"><a href="https://device.report/m/d16083e10dfab97c83850ddd1f906cc3c7b48825fba8e34427fa591d99d32eae.pdf" rel="noopener">“Emirates Selects Matsushita Avionics To Provide Inflight Entertainment For New Airbus Fleet” (PDF)</a>, Matsushita Avionics, 20 Jul 2004, preserved copy</li>
+          <li id="src-45" value="45"><a href="https://www.breakingtravelnews.com/news/article/btn40006816/" rel="noopener">“Song Makes It Easy to Enjoy Gourmet”</a>, Breaking Travel News, 2003</li>
+          <li id="src-48" value="48"><a href="https://www.star-hope.org/brpocock/" rel="noopener">CV of a former eFlyte software engineer</a>, star-hope.org</li>
+          <li id="src-49" value="49"><a href="https://www.sec.gov/Archives/edgar/data/882537/000088253702000009/tenq0531.txt" rel="noopener">Creator Capital Limited, Form 10-Q for quarter ended 31 March 2002</a>, U.S. SEC filing</li>
+          <li id="src-50" value="50"><a href="https://www.sec.gov/Archives/edgar/data/882537/000088253704000002/ccl10k.htm" rel="noopener">Creator Capital Limited, Form 10-K for year ended 31 December 2003</a>, U.S. SEC filing</li>
+          <li id="src-51" value="51"><a href="https://www.devicemanagement.org/dmf-news/news-consumer/popcap-launches-bookwormtm-mobile-game/" rel="noopener">“PopCap Launches Bookworm Mobile Game”</a>, PopCap Games, 21 Nov 2007 (reproduced)</li>
+          <li id="src-52" value="52"><a href="https://www.ea.com/ea-studios/popcap/games" rel="noopener">Official PopCap games catalogue, Bookworm entry</a>, Electronic Arts</li>
+          <li id="src-53" value="53"><a href="https://star-hope.org/brpocock/video/eFlyte/" rel="noopener">“eFlyte Demo Reel”, video formats</a>, star-hope.org</li>
+          <li id="src-54" value="54"><a href="https://www.youtube.com/watch?v=dxr57JTtUKA" rel="noopener">“eFlyte Demo Reel (WAEA 2005)”, video description</a>, YouTube, uploaded 15 Aug 2013</li>
+          <li id="src-56" value="56"><a href="https://ir.delta.com/news/news-details/2006/Delta-Customers-to-Experience-Best-Entertainment-in-the-Skies-on-Domestic-Transcontinental-Flights/default.aspx" rel="noopener">“Delta Customers to Experience Best Entertainment in the Skies on Domestic Transcontinental Flights”</a>, Delta Air Lines investor relations, 13 Sep 2006</li>
+          <li id="src-57" value="57"><a href="https://ask.metafilter.com/88489/bookworm-game" rel="noopener">“bookworm game?”</a>, Ask MetaFilter, 11 Apr 2008</li>
+          <li id="src-58" value="58"><a href="https://www.aero-news.net/fullsizeimage.cfm?do=main.textpost&amp;id=584DC145-4525-4FE4-8597-D7B4A4166BD9" rel="noopener">“Continental Completes AVOD Upgrades On B757 Fleet”</a>, Aero-News Network, 8 Dec 2008</li>
+          <li id="src-59" value="59"><a href="https://www.gamedeveloper.com/business/games-on-a-plane" rel="noopener">“Games on a Plane”</a>, GameDeveloper / Gamasutra, 29 Jun 2012</li>
+          <li id="src-60" value="60"><a href="https://stevehutchison.wordpress.com/2013/08/25/the-hanged-man-video-game/" rel="noopener">“The HANGED MAN video game”, DTI artist portfolio entry</a>, 25 Aug 2013</li>
+          <li id="src-61" value="61"><a href="https://stevehutchison.wordpress.com/2013/08/27/the-tricky-scramble-video-game/" rel="noopener">“The TRICKY SCRAMBLE video game”, DTI artist portfolio entry</a>, 27 Aug 2013</li>
+          <li id="src-62" value="62"><a href="https://stevehutchison.wordpress.com/2013/08/29/the-fortune-trivia-video-game/" rel="noopener">“The Fortune Trivia video game”, DTI artist portfolio entry</a>, 29 Aug 2013</li>
+        </ol>
+      </div>
+
+      <div class="filler"></div>
+      <div class="commentbox"></div>
+      <script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+      <script>commentBox('5680061592109056-proj')</script>
     </div>
     <footer></footer>
     <script>
@@ -563,17 +701,23 @@
   "alternateName": ["BookWorm Airplane", "BookWorm on planes", "BookWorm IFE"],
   "url": "https://warrobotdoge.com/bookworm/bookworm-plane",
   "image": "https://warrobotdoge.com/bookworm/images/screenshots/bookworm_plane_2.jpg",
-  "description": "A version of PopCap's BookWorm that ran on airline in-flight entertainment systems, playable from the seatback screen. No official documentation of this release is known to exist: neither PopCap, EA, nor any airline or IFE supplier appears to have published anything about it. The only surviving evidence is three photographs taken by passengers, one of which is dated to late 2009. Those images show two details that distinguish this build from other BookWorm releases: each letter tile displays its own individual point value, and a Scramble button sits directly beneath Lex, most likely because the seatback screens were touch operated. No copy of the software, no airline name, and no supplier attribution has been identified. This page collects the three known photographs and everything that can be inferred from them.",
+  "description": "A version of PopCap's BookWorm that ran on airline in-flight entertainment (IFE) systems from at least 2005 until around 2019, playable from the seatback screen. It was ported from PopCap's Windows source code by the IFE software company eFlyte, later part of DTI Software, to Panasonic's embedded Linux platforms, running at 640x480 with 16-bit color and touchscreen and handset input, and the game was downloaded to the passenger's seat from an onboard server when launched. BookWorm-specific evidence exists for six airlines: Song Airlines (listed 16 March 2005), Delta Air Lines (13 September 2006), Philippine Airlines (2008 and 2010), Malaysia Airlines (guides from 2014 and 2015), Singapore Airlines (30 September 2008) and Emirates (June 2017), plus passenger photographs from 2009, 2011 and around March 2019. Two details distinguish the seatback build in the screenshots: each letter tile shows its own point value, and a Scramble button sits beneath Lex, most likely because the screens were touch operated. Builds were airline- and platform-specific and no copy of the software is known to survive. This page collects the evidence with numbered sources and notes what is still unknown.",
   "genre": ["Puzzle", "Word Game"],
-  "gamePlatform": ["In-flight entertainment system", "Seatback screen"],
+  "gamePlatform": ["In-flight entertainment system", "Seatback screen", "Panasonic System 3000", "Panasonic eFX", "Panasonic eX2", "Thales i5000"],
+  "operatingSystem": "Embedded Linux",
   "applicationCategory": "GameApplication",
   "playMode": "SinglePlayer",
   "inLanguage": "en",
-  "keywords": "bookworm airplane, bookworm in-flight entertainment, bookworm on a plane, popcap airline games, seatback games, undocumented bookworm version",
+  "keywords": "bookworm airplane, bookworm in-flight entertainment, bookworm on a plane, popcap airline games, seatback games, bookworm song airlines, bookworm delta, eflyte, panasonic efx",
   "publisher": {
     "@type": "Organization",
     "name": "PopCap Games",
     "sameAs": "https://en.wikipedia.org/wiki/PopCap_Games"
+  },
+  "contributor": {
+    "@type": "Organization",
+    "name": "eFlyte / DTI Software",
+    "description": "In-flight entertainment software company that ported PopCap's Windows games to Panasonic's embedded Linux platforms."
   },
   "character": {
     "@type": "Person",
@@ -591,7 +735,7 @@
   "gameTip": {
     "@type": "CreativeWork",
     "name": "Information wanted",
-    "text": "Nothing official has been found about BookWorm appearing on in-flight entertainment systems. Anyone who can identify the airline, the aircraft, the IFE supplier, or who has their own photographs or video of BookWorm running on a seatback screen is asked to get in touch. Photographs dated around 2009 to 2012 would be especially useful."
+    "text": "Which airline and aircraft appear in the 2009, 2011 and 2019 photographs is still unknown, and no copy of the software has been found. Anyone with photographs, video, old airline splash screens or build material showing BookWorm on a seatback screen is asked to get in touch."
   }
 }
 </script>
@@ -610,5 +754,6 @@
 </script>
 <!-- =============================================================== -->
 
-  </body>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"a23ca0678be14f55a3e514a3cb0b5199","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
